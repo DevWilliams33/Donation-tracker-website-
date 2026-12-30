@@ -162,6 +162,34 @@ $('newForm').onsubmit = e => {
 };
 $('year').textContent = new Date().getFullYear();
 render();
+ const db = supabase.createClient('https://fbnziqroxdkgehisntzd.supabase.co', 'sb_publishable_GEx0W5CuW2viX3f11aU1Ug_v0DmqqDP');
+
+async function load() {
+  const { data, error } = await db.from('campaigns').select('*').order('id');
+  if (error) return alert(error.message);
+  campaigns.splice(0, campaigns.length, ...data);
+  render();
+}
+db.auth.onAuthStateChange((_, session) => {
+  user = session?.user.email ?? null;
+  render();
+});
+$('authBtn').onclick = () => user ? db.auth.signOut() : showAuth();
+$('authForm').onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await db.auth.signInWithPassword({
+    email: $('email').value, password: $('password').value });
+  if (error) return alert(error.message);
+  e.target.reset(); modal('authModal').hide();
+};
+$('newForm').onsubmit = async e => {
+  e.preventDefault();
+  const { error } = await db.from('campaigns')
+    .insert({ title: $('title').value, goal: Number($('goal').value) });
+  if (error) return alert(error.message);
+  e.target.reset(); modal('newModal').hide(); load();
+};
+load(); 
 </script>
 </body>
 </html>
