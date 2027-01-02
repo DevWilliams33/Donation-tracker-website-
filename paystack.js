@@ -1,5 +1,5 @@
 // Paystack checkout for every campaign. Use your TEST PUBLIC key only.
-const PAYSTACK_KEY = 'pk_test_YOUR_PUBLIC_KEY';
+const PAYSTACK_KEY = 'pk_test_c94837e063c4e89d46c8c94a79a3ef0a7a766602';
 
 // Runs before the older demo and pledge click handlers, and replaces them
 document.addEventListener('click', e => {
